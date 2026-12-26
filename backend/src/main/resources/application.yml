@@ -1,0 +1,70 @@
+server:
+  port: 8080
+  tomcat:
+    max-connections: 200000
+    accept-count: 8192
+
+spring:
+  application:
+    name: gridweaver
+  threads:
+    virtual:
+      enabled: true        # Tomcat request/WebSocket handling runs on virtual threads
+  main:
+    banner-mode: "off"
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      acks: "1"
+      compression-type: lz4
+      batch-size: 131072
+      buffer-memory: 134217728
+      properties:
+        linger.ms: 20
+        max.block.ms: 2000
+    consumer:
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      auto-offset-reset: latest
+      max-poll-records: 5000
+      enable-auto-commit: true
+    listener:
+      type: batch
+
+gridweaver:
+  tcp-port: 9100
+  virtual-threads: true
+  tick-ms: 250
+  stale-ms: 15000
+  feeder-kw-per-consumer: 0.6
+  audit-capacity: 20000
+  audit-file: ${AUDIT_FILE:}
+  kafka:
+    enabled: ${GW_KAFKA:false}
+    topic: gridweaver.telemetry
+    partitions: 12
+    consumer-concurrency: 4
+  policy:
+    discharge-above: 80
+    discharge-stop-below: 65
+    charge-below: 50
+    charge-stop-above: 60
+    min-soc: 10
+    max-soc: 98
+  balancer:
+    target-load-pct: 85
+    exporter-max-load-pct: 70
+    tie-line-fraction: 0.30
+    min-transfer-kw: 5
+  demo:
+    nodes: ${GW_DEMO_NODES:0}
+    interval-ms: 2000
+    connects-per-sec: 2500
+
+logging:
+  level:
+    root: INFO
+    org.springframework.statemachine: WARN
+    org.apache.kafka: WARN
