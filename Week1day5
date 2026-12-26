@@ -1,0 +1,10 @@
+## Day 5 – Backend Components and Implementation Preparation
+
+- Continued exploring the backend architecture and the interaction between different system components.
+- Studied how Java 21 Virtual Threads can improve the handling of multiple concurrent IoT device connections.
+- Reviewed the process of receiving, validating, and processing sensor data from connected devices.
+- Explored how Apache Kafka topics can be used to organize and manage incoming IoT events.
+- Studied the role of Spring State Machine in defining battery states, transitions, and event-based operations.
+- Reviewed how different battery conditions can be identified and handled through predefined business rules.
+- Explored the importance of exception handling and reliable data processing in real-time applications.
+- Organized the initial development requirements and identified the next steps for backend implementation.
